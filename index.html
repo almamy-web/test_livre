@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library App</title>
+</head>
+<body>
+    <h1>Liste des livres</h1>
+    <ul id="book-list"></ul>
+    <script>
+        console.log("Script chargé !");
+        fetch('http://127.0.0.1:8000/books/books/')
+            .then(response => response.json())
+            .then(data => {
+                console.log("Réponse reçue :", data);
+                const list = document.getElementById('book-list');
+                data.forEach(book => {
+                    const li = document.createElement('li');
+                    li.textContent = `${book.title} - ${book.author} (${book.published_year})`;
+                    list.appendChild(li);
+                });
+            })
+            .catch(error => console.error('Erreur:', error));
+        
+        
+    </script>
+    
+</body>
+</html>
